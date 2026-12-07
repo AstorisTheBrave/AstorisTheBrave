@@ -101,7 +101,7 @@ def test_ursa_is_the_only_completed_case_study() -> None:
 
     assert "https://github.com/greyfoundry/ursa-android" in completed
     assert "ursa" in completed
-    for unfinished in ("argus", "rostra", "elah", "aegis"):
+    for unfinished in ("argus", "diszig", "rostra", "elah", "aegis"):
         assert unfinished not in completed
 
 
@@ -132,8 +132,9 @@ def test_in_progress_work_is_labeled_inside_now() -> None:
     now = markdown[start:end].casefold()
 
     assert "building" in now or "working on" in now
-    assert "argus" in now
+    assert "diszig" in now
     assert "rostra" in now
+    assert "argus" not in markdown.casefold()
 
 
 def test_learning_is_separate_from_tools_in_practice() -> None:
