@@ -12,6 +12,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/greyfoundry">Greyfoundry</a>
+  &nbsp;·&nbsp;
   <a href="https://astoris.dev">astoris.dev</a>
   &nbsp;·&nbsp;
   <a href="mailto:AstorisTheBrave@proton.me">email</a>
@@ -24,34 +26,51 @@
 
 <br />
 
+Hey, I'm Astoris. A quick map before you scroll, because this account has two very different moods:
+
+- **The serious work lives at [Greyfoundry](https://github.com/greyfoundry).** That's where projects get real users, release gates, security policies, and someone (me) answering the issues. [URSA](https://github.com/greyfoundry/ursa-android) is the one that has shipped.
+- **This profile is my workbench.** The repos here are where I tinker: learning projects, half-built ideas, small tools I wrote to see how something works or how it breaks. Some are finished. Plenty aren't, and I'm fine with that.
+
+If you only have a minute, go look at URSA.
+
+<br />
+
 ### <sub><code>01 · CURRENT SIGNAL</code></sub>
 
 <!-- NOW:START -->
 ```txt
-building    ->  argus - Prometheus / OpenTelemetry for discord.py (in progress)
-working on  ->  Rostra - a sharded Discord service (in progress)
-learning    ->  SLIs, SLOs, error budgets, incident response, and IaC
+building    ->  argus - Prometheus / OpenTelemetry metrics for discord.py (workbench, in progress)
+working on  ->  Rostra - a sharded Discord service (workbench, in progress)
+learning    ->  SLOs and error budgets, incident response, Kubernetes, and IaC
 ```
 <!-- NOW:END -->
 
-<sub><em>Updated by hand. “In progress” means exactly that.</em></sub>
+<sub><em>I update this by hand. When it says "in progress", it really is.</em></sub>
 
 <br />
 
-### <sub><code>02 · RELIABILITY IN PRACTICE</code></sub>
+### <sub><code>02 · THE SERIOUS WORK</code></sub>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/whoami-dark.svg" />
-    <img src="./assets/whoami.svg" alt="Operator notes showing Astoris's SRE direction and URSA as a mature released project" width="760" />
+    <img src="./assets/whoami.svg" alt="Operator notes showing Greyfoundry as the home for serious projects, URSA as released, and this profile as a workbench" width="760" />
   </picture>
 </p>
 
-#### [URSA](https://github.com/greyfoundry/ursa-android) · mature / released
+[Greyfoundry](https://github.com/greyfoundry) is my home for open source systems and tooling that I intend to look after for the long haul. Every project there carries its own security policy, contribution guide, and release process, and the org runs on least privilege access and written decisions. When something graduates from the workbench, it moves there.
 
-A native, privacy-first Android companion for Uptime Kuma. URSA turns service health into an operator-friendly signal: live monitor state, heartbeat history, multi-server support, and FOSS push notifications through UnifiedPush without Firebase or a hosted relay.
+#### [URSA](https://github.com/greyfoundry/ursa-android) · released
 
-`Kotlin` · `Jetpack Compose` · `Material 3` · `Uptime Kuma` · `UnifiedPush` · `ntfy`
+I run Uptime Kuma, and I wanted to know when things broke without opening a laptop or trusting Firebase with my alerts. URSA is the result: a native Android companion for Uptime Kuma with live monitor state, heartbeat history, multi-server support, and push notifications through UnifiedPush with no Google services and no relay.
+
+It's also where I practise the SRE side of the job on something people actually depend on:
+
+- **Reliability as a feature.** Sessions heal themselves after dropped connections, there's an offline last known view, and the app is verified against digest-pinned live Kuma instances.
+- **Alerting people can act on.** Slow response alerts, certificate expiry reminders, and triage dashboards that point at the next useful action instead of a wall of red.
+- **Release engineering and supply chain.** CI and CodeQL scanning, and every published build is signed with an SBOM and a provenance attestation attached. It's on [F-Droid](https://f-droid.org/packages/dev.astoris.ursa/) too.
+
+`Kotlin` · `Jetpack Compose` · `Wear OS` · `Uptime Kuma` · `UnifiedPush` · `GitHub Actions`
 
 [Source](https://github.com/greyfoundry/ursa-android) · [Latest release](https://github.com/greyfoundry/ursa-android/releases/latest) · [Security policy](https://github.com/greyfoundry/ursa-android/security/policy)
 
@@ -59,26 +78,31 @@ A native, privacy-first Android companion for Uptime Kuma. URSA turns service he
 
 ### <sub><code>03 · OPERATIONAL TOOLKIT</code></sub>
 
-| Signal | Services | Data | Runtime & delivery |
+| Signal | Code | Data | Runtime and delivery |
 |---|---|---|---|
-| Prometheus, OpenTelemetry, Grafana | Python, TypeScript, Go | PostgreSQL, Redis, ClickHouse | Linux, Docker, GitHub Actions |
+| Prometheus, OpenTelemetry, Grafana, Uptime Kuma | Python, Go, TypeScript, Kotlin | PostgreSQL, Redis, ClickHouse | Linux, Docker, GitHub Actions |
 
-<sub>Tools I have used in public work, not a percentage chart and not a claim of mastery.</sub>
+<sub>These are tools I've used in public work. Not a percentage chart, and not a claim that I've mastered them.</sub>
 
-#### The loop I am building around
+#### The loop I keep coming back to
 
 | observe | define | automate | learn |
 |---|---|---|---|
-| Measure behaviour and make failure visible. | Turn expectations into explicit service objectives. | Remove repetitive work and make recovery repeatable. | Feed incidents, surprises, and user impact back into the system. |
+| Measure what users feel and make failure visible. | Turn "it should be fast" into SLIs and SLOs with an error budget. | Kill toil and make recovery a script, not a memory. | Write blameless postmortems and feed what broke back into the design. |
 
 <br />
 
 ### <sub><code>04 · LEARNING NEXT</code></sub>
 
-- **SLIs, SLOs, and error budgets** - connecting user-visible reliability to engineering decisions.
-- **Infrastructure as code** - reproducible environments with OpenTofu/Terraform-style workflows.
-- **Incident response and runbooks** - clear detection, triage, communication, recovery, and learning.
-- **Container orchestration** - building practical Kubernetes knowledge without pretending YAML is the goal.
+The list below follows what SRE and production engineering teams at places like Google, Meta, Microsoft, Apple, and Amazon keep asking for: strong coding, distributed systems, and calm hands during incidents.
+
+- **SLIs, SLOs, and error budgets.** Tying reliability to what users actually notice, and using the budget to decide when to ship and when to slow down.
+- **Incident response and on-call.** Sensible alerting, clear runbooks, incident roles, and blameless postmortems that lead to real fixes.
+- **Infrastructure as code.** Reproducible environments with OpenTofu or Terraform, reviewed like any other code.
+- **Kubernetes and containers.** Enough depth to debug a broken rollout, without pretending YAML is the goal.
+- **Linux and networking fundamentals.** Processes, memory, file systems, DNS, TCP, and TLS, so troubleshooting starts from first principles.
+- **Distributed systems and capacity planning.** Load, latency, failure domains, and large system design with real numbers attached.
+- **Secure delivery.** Least privilege, supply chain hygiene, and progressive rollouts that limit the blast radius.
 
 <br />
 
@@ -128,14 +152,15 @@ A native, privacy-first Android companion for Uptime Kuma. URSA turns service he
   </picture>
 </p>
 
-<sub>A deterministic daily note from a small curated set - no page-view API call.</sub>
+<sub>A deterministic daily note from a small curated set. No page view API calls.</sub>
 
 <br />
 
 ### <sub><code>07 · CONTACT</code></sub>
 
-I am working toward an SRE role and I am especially interested in observability, service ownership, automation, and the calm engineering that makes systems easier to operate.
+I'm working toward an SRE role. The parts of the job I enjoy most are observability, owning a service end to end, automating the boring bits, and the quiet kind of engineering that makes systems easier to run at 3am. If that sounds like your team, I'd love to talk.
 
+- **Serious projects:** [github.com/greyfoundry](https://github.com/greyfoundry)
 - **Web:** [astoris.dev](https://astoris.dev)
 - **Email:** [AstorisTheBrave@proton.me](mailto:AstorisTheBrave@proton.me)
 - **Timezone:** UK time
@@ -151,10 +176,17 @@ I am working toward an SRE role and I am especially interested in observability,
   SYNOPSIS
         astoris [--observe] [--automate] [--learn]
 
+  DESCRIPTION
+        Ships the serious stuff under greyfoundry.
+        Tinkers with everything else right here.
+
   PRINCIPLES
         make failure visible
         keep recovery boring
         write down what the system taught you
+
+  SEE ALSO
+        greyfoundry(7), ursa(1)
 
   STATUS
         learning in public; shipping carefully

@@ -34,6 +34,10 @@ Edit only the lines between the single marker pair in `README.md`:
 Keep unfinished work labeled `building` or `working on`. URSA is the only mature
 case study until that project-status decision is explicitly changed.
 
+Serious, maintained projects live in the Greyfoundry organization; this profile is
+the workbench. When a project graduates to Greyfoundry, update section
+`02 · THE SERIOUS WORK` and the `whoami` SVGs together.
+
 ## Refresh generated assets
 
 `.github/workflows/profile-assets.yml` runs daily and can be dispatched manually:

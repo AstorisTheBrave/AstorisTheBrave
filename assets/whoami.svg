@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="title desc">
   <title id="title">Astoris operator notes</title>
-  <desc id="desc">A terminal-inspired summary showing an SRE career direction, URSA as mature, current work as in progress, and UK time.</desc>
+  <desc id="desc">A terminal-inspired summary showing an SRE career direction, Greyfoundry as the home for serious projects, URSA as released, this profile as a workbench for in-progress tinkering, and UK time.</desc>
   <style>
     .mono{font-family:ui-monospace,'Cascadia Code','Fira Mono',monospace;font-size:13px}
     .paper{fill:#f4f0e8}.chrome{fill:#ece7dc}.ink{fill:#1a1a1a}.muted{fill:#5e5a54}.faded{fill:#928d84}.rust{fill:#c24e2c}.line{stroke:#d9d3c6}
@@ -17,10 +17,11 @@
     <text x="28" y="75" class="line1"><tspan class="rust">$</tspan><tspan class="ink"> whoami --direction</tspan></text>
     <text x="28" y="101" class="line2 ink">backend engineer growing into Site Reliability Engineering</text>
     <text x="28" y="127" class="line3"><tspan class="faded">time</tspan><tspan class="ink" x="180">UK time</tspan></text>
-    <text x="28" y="153" class="line3"><tspan class="faded">mature</tspan><tspan class="ink" x="180">URSA / released / monitoring in your pocket</tspan></text>
-    <text x="28" y="179" class="line4"><tspan class="faded">building</tspan><tspan class="ink" x="180">argus + Rostra / in progress</tspan></text>
-    <text x="28" y="221" class="line5"><tspan class="rust">$</tspan><tspan class="ink"> cat reliability.loop</tspan></text>
-    <text x="28" y="249" class="line6 ink">observe  →  define  →  automate  →  learn</text>
-    <text x="28" y="280" class="line6 muted">make failure visible; keep recovery boring.</text>
+    <text x="28" y="153" class="line3"><tspan class="faded">serious</tspan><tspan class="ink" x="180">github.com/greyfoundry</tspan></text>
+    <text x="28" y="179" class="line4"><tspan class="faded">released</tspan><tspan class="ink" x="180">URSA / Uptime Kuma in your pocket</tspan></text>
+    <text x="28" y="205" class="line4"><tspan class="faded">workbench</tspan><tspan class="ink" x="180">this profile / argus + Rostra, in progress</tspan></text>
+    <text x="28" y="243" class="line5"><tspan class="rust">$</tspan><tspan class="ink"> cat reliability.loop</tspan></text>
+    <text x="28" y="268" class="line6 ink">observe  →  define  →  automate  →  learn</text>
+    <text x="28" y="292" class="line6 muted">make failure visible; keep recovery boring.</text>
   </g>
 </svg>
