@@ -1,6 +1,6 @@
 <!--
   Astoris · GitHub profile
-  operator's field notebook · paper / ink / rust
+  status page style · zinc / signal orange
   Edit only the /NOW block for day-to-day changes.
 -->
 
@@ -54,7 +54,7 @@ learning    ->  SLOs and error budgets, incident response, Kubernetes, and IaC
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/whoami-dark.svg" />
-    <img src="./assets/whoami.svg" alt="Operator notes showing Greyfoundry as the home for serious projects, URSA as released, and this profile as a workbench" width="760" />
+    <img src="./assets/whoami.svg" alt="Project status card: Greyfoundry holds the serious work with URSA released, and this profile is the workbench for in-progress tinkering" width="760" />
   </picture>
 </p>
 

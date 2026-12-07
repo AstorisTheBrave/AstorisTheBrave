@@ -42,8 +42,16 @@ LANGUAGE_COLORS = {
     "TypeScript": "#3178c6",
     "Vue": "#41b883",
 }
-FALLBACK_COLOR = "#c24e2c"
-OTHER_COLOR = "#928d84"
+FALLBACK_COLOR = "#ea580c"
+OTHER_COLOR = "#a1a1aa"
+SANS = (
+    "Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',"
+    "Roboto,Helvetica,Arial,sans-serif"
+)
+MONO = (
+    "'JetBrains Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,"
+    "Consolas,monospace"
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,6 +61,8 @@ class Theme:
     muted: str
     accent: str
     track: str
+    border: str
+    subtle: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,19 +73,57 @@ class LanguageShare:
 
 
 LIGHT_THEME = Theme(
-    background="#f4f0e8",
-    foreground="#1a1a1a",
-    muted="#5e5a54",
-    accent="#c24e2c",
-    track="#e6e0d3",
+    background="#ffffff",
+    foreground="#09090b",
+    muted="#52525b",
+    accent="#ea580c",
+    track="#f4f4f5",
+    border="#e4e4e7",
+    subtle="#a1a1aa",
 )
 DARK_THEME = Theme(
-    background="#07070a",
-    foreground="#ece7dc",
-    muted="#a8a49b",
-    accent="#e27a52",
-    track="#1f1d1a",
+    background="#0c0d10",
+    foreground="#f4f4f5",
+    muted="#a1a1aa",
+    accent="#fb923c",
+    track="#1c1d22",
+    border="#26272d",
+    subtle="#71717a",
 )
+
+
+def card_styles() -> list[str]:
+    """Shared type styles for generated cards."""
+
+    return [
+        "<style>",
+        f".sans{{font-family:{SANS}}}",
+        f".mono{{font-family:{MONO}}}",
+        ".title{font-size:15px;font-weight:600;letter-spacing:-.01em}",
+        ".meta{font-size:11px;letter-spacing:.02em}",
+        ".label{font-size:13px;font-weight:500}",
+        ".value{font-size:12px}",
+        "</style>",
+    ]
+
+
+def card_frame(width: int, height: int, theme: Theme) -> str:
+    return (
+        f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="12" '
+        f'fill="{theme.background}" stroke="{theme.border}"/>'
+    )
+
+
+def card_header(
+    width: int, padding: int, title: str, meta: str, theme: Theme
+) -> list[str]:
+    return [
+        f'<circle cx="{padding + 4}" cy="31" r="4" fill="{theme.accent}"/>',
+        f'<text x="{padding + 16}" y="36" class="sans title" '
+        f'fill="{theme.foreground}">{title}</text>',
+        f'<text x="{width - padding}" y="35" text-anchor="end" class="mono meta" '
+        f'fill="{theme.subtle}">{meta}</text>',
+    ]
 
 
 class GitHubClient:
@@ -196,11 +244,14 @@ def render_language_svg(entries: Sequence[LanguageShare], theme: Theme) -> str:
     width = 760
     padding = 28
     inner_width = width - 2 * padding
-    bar_y = 70
-    bar_height = 12
-    row_height = 24
-    rows = max(1, (len(entries) + 1) // 2)
-    height = 126 + rows * row_height
+    bar_y = 62
+    bar_height = 8
+    gap = 3.0
+    columns = 3
+    row_height = 28
+    legend_y = 112
+    rows = max(1, -(-len(entries) // columns))
+    height = legend_y + rows * row_height
     title = "Languages across public repositories"
     description = (
         "Share of detected language bytes across public, owned repositories."
@@ -213,61 +264,52 @@ def render_language_svg(entries: Sequence[LanguageShare], theme: Theme) -> str:
         'role="img" aria-labelledby="title description">',
         f'<title id="title">{title}</title>',
         f'<desc id="description">{description}</desc>',
-        "<style>",
-        ".mono{font-family:ui-monospace,Cascadia Code,Fira Mono,monospace}",
-        ".label{font-size:13px}",
-        ".meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase}",
-        "</style>",
-        f'<rect width="{width}" height="{height}" rx="10" fill="{theme.background}"/>',
-        f'<text x="{padding}" y="34" class="mono meta" '
-        f'fill="{theme.accent}" font-weight="700">signal / languages</text>',
-        f'<text x="{padding}" y="54" class="mono label" fill="{theme.muted}">'
-        "public, owned repositories · bytes, not proficiency</text>",
+        *card_styles(),
+        card_frame(width, height, theme),
+        *card_header(width, padding, "Languages", "public repos / by bytes", theme),
     ]
 
     if not entries:
         lines.extend(
             [
                 f'<rect x="{padding}" y="{bar_y}" width="{inner_width}" '
-                f'height="{bar_height}" rx="6" fill="{theme.track}"/>',
-                f'<text x="{padding}" y="112" class="mono label" '
-                f'fill="{theme.foreground}">No public language data available</text>',
+                f'height="{bar_height}" rx="4" fill="{theme.track}"/>',
+                f'<text x="{padding}" y="{legend_y - 8}" class="sans label" '
+                f'fill="{theme.muted}">No public language data available</text>',
             ]
         )
     else:
-        lines.extend(
-            [
-                f'<rect x="{padding}" y="{bar_y}" width="{inner_width}" '
-                f'height="{bar_height}" rx="6" fill="{theme.track}"/>',
-                f'<clipPath id="bar"><rect x="{padding}" y="{bar_y}" '
-                f'width="{inner_width}" height="{bar_height}" rx="6"/></clipPath>',
-                '<g clip-path="url(#bar)">',
-            ]
-        )
+        usable = inner_width - gap * (len(entries) - 1)
         x = float(padding)
         for entry in entries:
-            segment_width = inner_width * entry.percent / 100.0
+            segment_width = max(usable * entry.percent / 100.0, 2.0)
             lines.append(
                 f'<rect x="{x:.2f}" y="{bar_y}" width="{segment_width:.2f}" '
-                f'height="{bar_height}" fill="{entry.color}"/>'
+                f'height="{bar_height}" rx="{min(4.0, segment_width / 2):.2f}" '
+                f'fill="{entry.color}"/>'
             )
-            x += segment_width
-        lines.append("</g>")
+            x += segment_width + gap
 
+        column_width = inner_width / columns
         for index, entry in enumerate(entries):
-            column = index % 2
-            row = index // 2
-            x = padding + column * (inner_width / 2)
-            y = 112 + row * row_height
+            column = index % columns
+            row = index // columns
+            x = padding + column * column_width
+            y = legend_y - 18 + row * row_height
             label = html.escape(entry.name, quote=True)
+            right = x + column_width - 24
             lines.append(
-                f'<circle cx="{x + 5:.1f}" cy="{y - 4:.1f}" r="5" '
+                f'<rect x="{x:.1f}" y="{y - 9:.1f}" width="10" height="10" rx="3" '
                 f'fill="{entry.color}"/>'
             )
             lines.append(
-                f'<text x="{x + 18:.1f}" y="{y:.1f}" class="mono label" '
-                f'fill="{theme.foreground}">{label} '
-                f'<tspan fill="{theme.muted}">{entry.percent:.1f}%</tspan></text>'
+                f'<text x="{x + 18:.1f}" y="{y:.1f}" class="sans label" '
+                f'fill="{theme.foreground}">{label}</text>'
+            )
+            lines.append(
+                f'<text x="{right:.1f}" y="{y:.1f}" text-anchor="end" '
+                f'class="mono value" fill="{theme.muted}">'
+                f"{entry.percent:.1f}%</text>"
             )
 
     lines.append("</svg>")

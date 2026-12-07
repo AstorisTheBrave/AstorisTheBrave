@@ -66,3 +66,11 @@ Revert the source commit on `main`, let the quality workflow pass, then manually
 run `profile-assets.yml` again. If only a generated card is bad, fix or revert the
 source configuration first and regenerate; do not hand-edit the `output` artifact.
 
+
+## Card design
+
+All cards share one palette: zinc neutrals with a signal orange accent, green for
+released and amber for in progress. `LIGHT_THEME` and `DARK_THEME` in
+`tools/profile_assets.py`, the hand-authored `banner` and `whoami` SVGs, the
+`extras_css` blocks in `profile-assets.yml`, and the snake colors must stay in
+sync when any of them change.

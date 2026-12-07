@@ -1,33 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" role="img" aria-labelledby="title desc">
   <title id="title">Astoris - backend engineer growing into Site Reliability Engineering</title>
-  <desc id="desc">An operator's field-note banner showing the reliability loop: observe, define, automate, learn.</desc>
+  <desc id="desc">A light status-page style banner: the name Astoris, the role line, an Uptime Kuma style heartbeat strip that recovers from one slow and one failed check, and the reliability loop observe, define, automate, learn.</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#e4e4e7"/></pattern>
+    <radialGradient id="fade" cx="78%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="grid-mask"><rect width="900" height="280" fill="url(#fade)"/></mask>
+    <clipPath id="card"><rect x=".5" y=".5" width="899" height="279" rx="16"/></clipPath>
+  </defs>
   <style>
-    .mono{font-family:ui-monospace,'Cascadia Code','Fira Mono',monospace}
-    .serif{font-family:Georgia,'Times New Roman',serif}
-    .paper{fill:#f4f0e8}.ink{fill:#1a1a1a}.muted{fill:#5e5a54}.faded{fill:#928d84}.rust{fill:#c24e2c}
-    .rule{stroke:#d9d3c6;fill:none}.signal{stroke:#c24e2c;fill:none}
-    .kicker{font-size:11px;letter-spacing:.2em}.display{font-size:43px;letter-spacing:-.02em}.copy{font-size:13px}.step{font-size:11px;letter-spacing:.12em}
-    .reveal{animation:reveal .8s ease-out both}.pulse{animation:pulse 2.6s ease-in-out infinite}
-    @keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-    @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-    @media (prefers-reduced-motion:reduce){.reveal,.pulse{animation:none!important}}
+    .sans{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+    .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}
+    .name{font-size:56px;font-weight:700;letter-spacing:-.035em}
+    .role{font-size:19px;font-weight:500;letter-spacing:-.01em}
+    .meta{font-size:12px;letter-spacing:.02em}
+    .step{font-size:12px}
+    .pill{font-size:11.5px;font-weight:600}
+    .beat{animation:rise .5s ease-out both}
+    .pulse{animation:pulse 2.4s ease-in-out infinite}
+    .rise{animation:fadeup .7s ease-out both}
+    @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.7}}
+    @media (prefers-reduced-motion:reduce){.beat,.pulse,.rise{animation:none!important}}
   </style>
-  <rect class="paper" width="900" height="280" rx="10"/>
-  <path class="rule" d="M28 28h20M28 28v20M872 28h-20M872 28v20M28 252h20M28 252v-20M872 252h-20M872 252v-20"/>
-  <text x="48" y="50" class="mono faded kicker">ASTORIS / RELIABILITY FIELD NOTES / 2026</text>
-  <g class="reveal">
-    <text x="48" y="112" class="serif ink display">Backend engineer,</text>
-    <text x="48" y="158" class="serif ink display">following the signals toward SRE.</text>
+  <g clip-path="url(#card)">
+    <rect width="900" height="280" fill="#ffffff"/>
+    <rect width="900" height="280" fill="url(#dots)" mask="url(#grid-mask)"/>
   </g>
-  <circle cx="826" cy="124" r="30" class="rule"/>
-  <circle cx="826" cy="124" r="6" class="rust pulse"/>
-  <text x="826" y="169" text-anchor="middle" class="mono faded step">SIGNAL / LIVE</text>
-  <line x1="48" y1="198" x2="852" y2="198" class="rule"/>
-  <line x1="80" y1="230" x2="820" y2="230" class="signal" stroke-dasharray="3 8"/>
-  <g class="mono step">
-    <circle cx="80" cy="230" r="5" class="rust"/><text x="80" y="255" text-anchor="middle" class="ink">OBSERVE</text>
-    <circle cx="327" cy="230" r="5" class="rust"/><text x="327" y="255" text-anchor="middle" class="ink">DEFINE</text>
-    <circle cx="573" cy="230" r="5" class="rust"/><text x="573" y="255" text-anchor="middle" class="ink">AUTOMATE</text>
-    <circle cx="820" cy="230" r="5" class="rust"/><text x="820" y="255" text-anchor="middle" class="ink">LEARN</text>
+  <rect x=".5" y=".5" width="899" height="279" rx="16" fill="none" stroke="#e4e4e7"/>
+
+  <g class="rise">
+    <text x="48" y="60" class="mono meta" fill="#a1a1aa">github.com/AstorisTheBrave</text>
+    <text x="46" y="128" class="sans name" fill="#09090b">Astoris</text>
+    <text x="48" y="164" class="sans role" fill="#52525b">Backend engineer growing into</text>
+    <text x="48" y="190" class="sans role" fill="#09090b">Site Reliability Engineering.</text>
   </g>
+
+  <g transform="translate(694 40)">
+    <rect width="158" height="28" rx="14" fill="#dcfce7"/>
+    <circle cx="16" cy="14" r="7" fill="#16a34a" class="pulse"/>
+    <circle cx="16" cy="14" r="3.5" fill="#16a34a"/>
+    <text x="30" y="18.5" class="sans pill" fill="#16a34a">learning in public</text>
+  </g>
+
+  <text x="532" y="106" class="mono meta" fill="#a1a1aa">heartbeat / last 35 checks</text>
+  <rect class="beat" style="animation-delay:0.00s" x="532.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.03s" x="541.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.06s" x="551.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.09s" x="560.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.12s" x="570.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.15s" x="579.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.18s" x="589.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.21s" x="598.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.24s" x="608.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.27s" x="617.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.30s" x="627.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.33s" x="636.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.36s" x="646.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.39s" x="655.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.42s" x="665.0" y="120" width="6" height="30" rx="3" fill="#d97706"/><rect class="beat" style="animation-delay:0.45s" x="674.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.48s" x="684.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.51s" x="693.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.54s" x="703.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.57s" x="712.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.60s" x="722.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.63s" x="731.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.66s" x="741.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.69s" x="750.5" y="120" width="6" height="30" rx="3" fill="#dc2626"/><rect class="beat" style="animation-delay:0.72s" x="760.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.75s" x="769.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.78s" x="779.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.81s" x="788.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.84s" x="798.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.87s" x="807.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.90s" x="817.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.93s" x="826.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.96s" x="836.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:0.99s" x="845.5" y="120" width="6" height="30" rx="3" fill="#16a34a"/><rect class="beat" style="animation-delay:1.02s" x="855.0" y="120" width="6" height="30" rx="3" fill="#16a34a"/>
+  <text x="532" y="172" class="mono meta" fill="#a1a1aa">one slow, one down, back up.</text>
+  <text x="532" y="190" class="mono meta" fill="#52525b">that's the job.</text>
+
+  <line x1="48" y1="214" x2="852" y2="214" stroke="#e4e4e7"/>
+  <text x="48" y="244" class="mono step" fill="#a1a1aa">01</text><text x="72" y="244" class="mono step" fill="#09090b">observe</text><line x1="140" y1="240" x2="156" y2="240" stroke="#e4e4e7" stroke-width="1.5"/><text x="168" y="244" class="mono step" fill="#a1a1aa">02</text><text x="192" y="244" class="mono step" fill="#09090b">define</text><line x1="260" y1="240" x2="276" y2="240" stroke="#e4e4e7" stroke-width="1.5"/><text x="288" y="244" class="mono step" fill="#a1a1aa">03</text><text x="312" y="244" class="mono step" fill="#09090b">automate</text><line x1="380" y1="240" x2="396" y2="240" stroke="#e4e4e7" stroke-width="1.5"/><text x="408" y="244" class="mono step" fill="#a1a1aa">04</text><text x="432" y="244" class="mono step" fill="#09090b">learn</text>
+  <text x="852" y="244" text-anchor="end" class="mono step" fill="#a1a1aa">UK time</text>
 </svg>

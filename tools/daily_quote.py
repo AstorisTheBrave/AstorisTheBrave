@@ -11,7 +11,14 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from tools.profile_assets import DARK_THEME, LIGHT_THEME, Theme
+from tools.profile_assets import (
+    DARK_THEME,
+    LIGHT_THEME,
+    Theme,
+    card_frame,
+    card_header,
+    card_styles,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,37 +75,41 @@ def quote_for_date(day: date) -> Quote:
 
 
 def render_quote_svg(quote: Quote, theme: Theme) -> str:
-    """Render an accessible quote card in the profile's notebook style."""
+    """Render an accessible quote card that matches the other profile cards."""
 
-    lines = textwrap.wrap(quote.text, width=70) or [quote.text]
-    quote_lines = []
-    for index, line in enumerate(lines[:3]):
-        quote_lines.append(
-            f'<text x="36" y="{88 + index * 30}" class="quote" '
-            f'fill="{theme.foreground}">{html.escape(line, quote=True)}</text>'
-        )
-    author_y = 108 + len(quote_lines) * 30
+    width, height, padding = 760, 220, 28
+    lines = textwrap.wrap(quote.text, width=62) or [quote.text]
+    lines = lines[:3]
+    line_height = 30
+    block_height = len(lines) * line_height
+    first_y = 66 + (102 - block_height) // 2 + 22
+    quote_lines = [
+        f'<text x="{padding + 40}" y="{first_y + index * line_height}" '
+        f'class="sans quote" fill="{theme.foreground}">'
+        f"{html.escape(line, quote=True)}</text>"
+        for index, line in enumerate(lines)
+    ]
+    author_y = height - 30
     description = html.escape(f"{quote.text} - {quote.author}", quote=True)
     return "\n".join(
         [
-            '<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" '
-            'viewBox="0 0 760 220" role="img" '
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
+            f'height="{height}" viewBox="0 0 {width} {height}" role="img" '
             'aria-labelledby="quote-title quote-description">',
             '<title id="quote-title">Quote of the day</title>',
             f'<desc id="quote-description">{description}</desc>',
-            "<style>",
-            ".mono{font-family:ui-monospace,Cascadia Code,Fira Mono,monospace}",
-            ".quote{font-family:Georgia,serif;font-size:22px;font-style:italic}",
-            ".meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase}",
-            "</style>",
-            f'<rect width="760" height="220" rx="10" fill="{theme.background}"/>',
-            '<rect x="24" y="24" width="4" height="172" rx="2" '
-            f'fill="{theme.accent}"/>',
-            f'<text x="36" y="48" class="mono meta" fill="{theme.accent}" '
-            'font-weight="700">daily note / rotate at 00:00 UK</text>',
+            *card_styles(),
+            "<style>.quote{font-size:21px;font-weight:500;letter-spacing:-.015em}"
+            ".mark{font-family:Georgia,serif;font-size:64px}</style>",
+            card_frame(width, height, theme),
+            *card_header(width, padding, "Quote of the day", "rotates 00:00 UK", theme),
+            f'<text x="{padding - 2}" y="{first_y + 30}" class="mark" '
+            f'fill="{theme.accent}" fill-opacity=".35">&#8220;</text>',
             *quote_lines,
-            f'<text x="36" y="{author_y}" class="mono" font-size="13" '
-            f'fill="{theme.muted}">- {html.escape(quote.author, quote=True)}</text>',
+            f'<rect x="{padding + 40}" y="{author_y - 5}" width="16" height="2" '
+            f'rx="1" fill="{theme.accent}"/>',
+            f'<text x="{padding + 64}" y="{author_y}" class="mono value" '
+            f'fill="{theme.muted}">{html.escape(quote.author, quote=True)}</text>',
             "</svg>",
             "",
         ]

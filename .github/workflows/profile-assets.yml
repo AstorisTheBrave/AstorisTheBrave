@@ -64,10 +64,15 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
           extras_css: |
-            .background { fill: #f4f0e8 !important; }
-            body, .field, .value, .legend, text { color: #1a1a1a !important; }
-            h2, .title { color: #c24e2c !important; }
-            .calendar-graph text { fill: #5e5a54 !important; }
+            svg { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important; color: #52525b !important; }
+            h1, h2, h3 { color: #09090b !important; }
+            h1 { letter-spacing: -0.02em; }
+            .field svg { fill: #a1a1aa !important; }
+            [fill="#ebedf0"] { fill: #f4f4f5 !important; }
+            [fill="#9be9a8"] { fill: #fed7aa !important; }
+            [fill="#40c463"] { fill: #fb923c !important; }
+            [fill="#30a14e"] { fill: #ea580c !important; }
+            [fill="#216e39"] { fill: #9a3412 !important; }
 
       - name: Render GitHub metrics (dark)
         uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
@@ -82,10 +87,15 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
           extras_css: |
-            .background { fill: #07070a !important; }
-            body, .field, .value, .legend, text { color: #ece7dc !important; }
-            h2, .title { color: #e27a52 !important; }
-            .calendar-graph text { fill: #a8a49b !important; }
+            svg { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important; color: #a1a1aa !important; }
+            h1, h2, h3 { color: #f4f4f5 !important; }
+            h1 { letter-spacing: -0.02em; }
+            .field svg { fill: #71717a !important; }
+            [fill="#ebedf0"] { fill: #1c1d22 !important; }
+            [fill="#9be9a8"] { fill: #431407 !important; }
+            [fill="#40c463"] { fill: #9a3412 !important; }
+            [fill="#30a14e"] { fill: #ea580c !important; }
+            [fill="#216e39"] { fill: #fdba74 !important; }
 
       - name: Move rendered metrics into output checkout
         run: sudo mv /metrics_renders/metrics*.svg public/
@@ -95,8 +105,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            public/github-snake.svg
-            public/github-snake-dark.svg?palette=github-dark&color_snake=#e27a52&color_dots=#1f1d1a,#5e5a54,#928d84,#c24e2c,#e27a52
+            public/github-snake.svg?color_snake=#ea580c&color_dots=#f4f4f5,#fed7aa,#fb923c,#ea580c,#9a3412
+            public/github-snake-dark.svg?palette=github-dark&color_snake=#fb923c&color_dots=#1c1d22,#431407,#9a3412,#ea580c,#fdba74
 
       - name: Publish changed assets to output only
         working-directory: public
