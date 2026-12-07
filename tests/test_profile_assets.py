@@ -192,3 +192,23 @@ def test_cli_writes_light_and_dark_svg(tmp_path: Path) -> None:
         output = tmp_path / name
         assert output.exists()
         ET.parse(output)
+
+
+def test_language_bar_stays_within_width_with_tiny_shares() -> None:
+    entries = [
+        LanguageShare(name="Big", percent=99.8, color="#111111"),
+        LanguageShare(name="Tiny", percent=0.1, color="#222222"),
+        LanguageShare(name="Tinier", percent=0.1, color="#333333"),
+    ]
+    root = ET.fromstring(render_language_svg(entries, LIGHT_THEME))
+    ns = "{http://www.w3.org/2000/svg}"
+    colors = {entry.color for entry in entries}
+    segments = [
+        rect
+        for rect in root.iter(f"{ns}rect")
+        if rect.get("fill") in colors and rect.get("height") != "10"
+    ]
+    assert len(segments) == 3
+    last = segments[-1]
+    assert float(last.get("x")) + float(last.get("width")) <= 760 - 28 + 0.01
+    assert all(float(rect.get("width")) >= 2.0 for rect in segments)

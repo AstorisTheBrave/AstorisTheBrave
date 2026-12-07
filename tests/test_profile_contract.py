@@ -77,7 +77,7 @@ def test_positioning_and_sections_are_sre_first() -> None:
     markdown = read_readme()
     headings = [
         "01 · CURRENT SIGNAL",
-        "02 · RELIABILITY IN PRACTICE",
+        "02 · THE SERIOUS WORK",
         "03 · OPERATIONAL TOOLKIT",
         "04 · LEARNING NEXT",
         "05 · OPEN SOURCE SIGNAL",
@@ -95,14 +95,34 @@ def test_positioning_and_sections_are_sre_first() -> None:
 
 def test_ursa_is_the_only_completed_case_study() -> None:
     markdown = read_readme()
-    start = markdown.index("02 · RELIABILITY IN PRACTICE")
+    start = markdown.index("02 · THE SERIOUS WORK")
     end = markdown.index("03 · OPERATIONAL TOOLKIT")
     completed = markdown[start:end].casefold()
 
     assert "https://github.com/greyfoundry/ursa-android" in completed
     assert "ursa" in completed
-    for unfinished in ("argus", "rostra", "elah", "aegis"):
+    for unfinished in ("argus", "diszig", "rostra", "elah", "aegis"):
         assert unfinished not in completed
+
+
+def test_greyfoundry_is_the_serious_home_and_profile_is_a_workbench() -> None:
+    markdown = read_readme()
+    intro = markdown[: markdown.index("01 · CURRENT SIGNAL")]
+    start = markdown.index("02 · THE SERIOUS WORK")
+    end = markdown.index("03 · OPERATIONAL TOOLKIT")
+
+    assert "https://github.com/greyfoundry" in intro
+    assert "workbench" in intro.casefold()
+    assert "tinker" in intro.casefold()
+    assert "https://github.com/greyfoundry" in markdown[start:end]
+
+
+def test_profile_copy_has_no_em_or_en_dashes() -> None:
+    assets = ROOT / "assets"
+    for path in (README, assets / "whoami.svg", assets / "whoami-dark.svg"):
+        text = path.read_text(encoding="utf-8")
+        assert "\u2014" not in text
+        assert "\u2013" not in text
 
 
 def test_in_progress_work_is_labeled_inside_now() -> None:
@@ -112,8 +132,9 @@ def test_in_progress_work_is_labeled_inside_now() -> None:
     now = markdown[start:end].casefold()
 
     assert "building" in now or "working on" in now
-    assert "argus" in now
+    assert "diszig" in now
     assert "rostra" in now
+    assert "argus" not in markdown.casefold()
 
 
 def test_learning_is_separate_from_tools_in_practice() -> None:

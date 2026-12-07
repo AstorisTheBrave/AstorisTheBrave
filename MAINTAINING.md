@@ -34,6 +34,10 @@ Edit only the lines between the single marker pair in `README.md`:
 Keep unfinished work labeled `building` or `working on`. URSA is the only mature
 case study until that project-status decision is explicitly changed.
 
+Serious, maintained projects live in the Greyfoundry organization; this profile is
+the workbench. When a project graduates to Greyfoundry, update section
+`02 · THE SERIOUS WORK` and the `whoami` SVGs together.
+
 ## Refresh generated assets
 
 `.github/workflows/profile-assets.yml` runs daily and can be dispatched manually:
@@ -62,3 +66,11 @@ Revert the source commit on `main`, let the quality workflow pass, then manually
 run `profile-assets.yml` again. If only a generated card is bad, fix or revert the
 source configuration first and regenerate; do not hand-edit the `output` artifact.
 
+
+## Card design
+
+All cards share one palette: zinc neutrals with a signal orange accent, green for
+released and amber for in progress. `LIGHT_THEME` and `DARK_THEME` in
+`tools/profile_assets.py`, the hand-authored `banner` and `whoami` SVGs, the
+`extras_css` blocks in `profile-assets.yml`, and the snake colors must stay in
+sync when any of them change.
