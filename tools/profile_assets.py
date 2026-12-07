@@ -280,9 +280,19 @@ def render_language_svg(entries: Sequence[LanguageShare], theme: Theme) -> str:
         )
     else:
         usable = inner_width - gap * (len(entries) - 1)
+        min_width = 2.0
+        tiny = [usable * e.percent / 100.0 < min_width for e in entries]
+        rest_percent = sum(
+            e.percent for e, t in zip(entries, tiny, strict=True) if not t
+        )
+        rest_width = usable - min_width * sum(tiny)
         x = float(padding)
-        for entry in entries:
-            segment_width = max(usable * entry.percent / 100.0, 2.0)
+        for entry, is_tiny in zip(entries, tiny, strict=True):
+            segment_width = (
+                min_width
+                if is_tiny
+                else rest_width * entry.percent / rest_percent
+            )
             lines.append(
                 f'<rect x="{x:.2f}" y="{bar_y}" width="{segment_width:.2f}" '
                 f'height="{bar_height}" rx="{min(4.0, segment_width / 2):.2f}" '
