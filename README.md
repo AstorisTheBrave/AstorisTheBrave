@@ -54,7 +54,7 @@ learning    ->  SLOs and error budgets, incident response, Kubernetes, and IaC
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/whoami-dark.svg" />
-    <img src="./assets/whoami.svg" alt="Project status card: Greyfoundry holds the serious work with URSA released and diszig in planning, and this profile is the workbench with Rostra in progress" width="760" />
+    <img src="./assets/whoami.svg" alt="Project status card: Greyfoundry holds the serious work with URSA released, and this profile is the workbench for in-progress tinkering" width="760" />
   </picture>
 </p>
 
