@@ -39,7 +39,7 @@ If you only have a minute, go look at URSA.
 
 <!-- NOW:START -->
 ```txt
-building    ->  diszig - a native Zig SDK for Discord (Greyfoundry, planning)
+building    ->  diszig - a native Zig SDK for Discord (Greyfoundry, beta released)
 working on  ->  Rostra - an all-in-one, sharded Discord bot (workbench, in progress)
 learning    ->  SLOs and error budgets, incident response, Kubernetes, and IaC
 ```
