@@ -13,40 +13,40 @@
 <circle cx="32" cy="31" r="4" fill="#ea580c"/>
 <text x="44" y="36" class="sans title" fill="#09090b">Languages</text>
 <text x="732" y="35" text-anchor="end" class="mono meta" fill="#a1a1aa">public repos / by bytes</text>
-<rect x="28.00" y="62" width="514.59" height="8" rx="4.00" fill="#3178c6"/>
-<rect x="545.59" y="62" width="102.25" height="8" rx="4.00" fill="#f1e05a"/>
-<rect x="650.84" y="62" width="29.39" height="8" rx="4.00" fill="#3572a5"/>
-<rect x="683.24" y="62" width="20.38" height="8" rx="4.00" fill="#fcb32c"/>
-<rect x="706.62" y="62" width="3.90" height="8" rx="1.95" fill="#00add8"/>
-<rect x="713.52" y="62" width="3.45" height="8" rx="1.73" fill="#663399"/>
-<rect x="719.97" y="62" width="2.03" height="8" rx="1.01" fill="#e34c26"/>
-<rect x="725.00" y="62" width="2.00" height="8" rx="1.00" fill="#555555"/>
+<rect x="28.00" y="62" width="529.02" height="8" rx="4.00" fill="#3178c6"/>
+<rect x="560.02" y="62" width="105.12" height="8" rx="4.00" fill="#f1e05a"/>
+<rect x="668.14" y="62" width="30.22" height="8" rx="4.00" fill="#3572a5"/>
+<rect x="701.36" y="62" width="4.01" height="8" rx="2.01" fill="#00add8"/>
+<rect x="708.37" y="62" width="3.55" height="8" rx="1.77" fill="#663399"/>
+<rect x="714.91" y="62" width="2.09" height="8" rx="1.04" fill="#e34c26"/>
+<rect x="720.00" y="62" width="2.00" height="8" rx="1.00" fill="#555555"/>
+<rect x="725.00" y="62" width="2.00" height="8" rx="1.00" fill="#384d54"/>
 <rect x="730.00" y="62" width="2.00" height="8" rx="1.00" fill="#a1a1aa"/>
 <rect x="28.0" y="85.0" width="10" height="10" rx="3" fill="#3178c6"/>
 <text x="46.0" y="94.0" class="sans label" fill="#09090b">TypeScript</text>
-<text x="238.7" y="94.0" text-anchor="end" class="mono value" fill="#52525b">75.9%</text>
+<text x="238.7" y="94.0" text-anchor="end" class="mono value" fill="#52525b">78.2%</text>
 <rect x="262.7" y="85.0" width="10" height="10" rx="3" fill="#f1e05a"/>
 <text x="280.7" y="94.0" class="sans label" fill="#09090b">JavaScript</text>
-<text x="473.3" y="94.0" text-anchor="end" class="mono value" fill="#52525b">15.1%</text>
+<text x="473.3" y="94.0" text-anchor="end" class="mono value" fill="#52525b">15.5%</text>
 <rect x="497.3" y="85.0" width="10" height="10" rx="3" fill="#3572a5"/>
 <text x="515.3" y="94.0" class="sans label" fill="#09090b">Python</text>
-<text x="708.0" y="94.0" text-anchor="end" class="mono value" fill="#52525b">4.3%</text>
-<rect x="28.0" y="113.0" width="10" height="10" rx="3" fill="#fcb32c"/>
-<text x="46.0" y="122.0" class="sans label" fill="#09090b">MDX</text>
-<text x="238.7" y="122.0" text-anchor="end" class="mono value" fill="#52525b">3.0%</text>
-<rect x="262.7" y="113.0" width="10" height="10" rx="3" fill="#00add8"/>
-<text x="280.7" y="122.0" class="sans label" fill="#09090b">Go</text>
-<text x="473.3" y="122.0" text-anchor="end" class="mono value" fill="#52525b">0.6%</text>
-<rect x="497.3" y="113.0" width="10" height="10" rx="3" fill="#663399"/>
-<text x="515.3" y="122.0" class="sans label" fill="#09090b">CSS</text>
-<text x="708.0" y="122.0" text-anchor="end" class="mono value" fill="#52525b">0.5%</text>
-<rect x="28.0" y="141.0" width="10" height="10" rx="3" fill="#e34c26"/>
-<text x="46.0" y="150.0" class="sans label" fill="#09090b">HTML</text>
-<text x="238.7" y="150.0" text-anchor="end" class="mono value" fill="#52525b">0.3%</text>
-<rect x="262.7" y="141.0" width="10" height="10" rx="3" fill="#555555"/>
-<text x="280.7" y="150.0" class="sans label" fill="#09090b">C</text>
-<text x="473.3" y="150.0" text-anchor="end" class="mono value" fill="#52525b">0.2%</text>
+<text x="708.0" y="94.0" text-anchor="end" class="mono value" fill="#52525b">4.5%</text>
+<rect x="28.0" y="113.0" width="10" height="10" rx="3" fill="#00add8"/>
+<text x="46.0" y="122.0" class="sans label" fill="#09090b">Go</text>
+<text x="238.7" y="122.0" text-anchor="end" class="mono value" fill="#52525b">0.6%</text>
+<rect x="262.7" y="113.0" width="10" height="10" rx="3" fill="#663399"/>
+<text x="280.7" y="122.0" class="sans label" fill="#09090b">CSS</text>
+<text x="473.3" y="122.0" text-anchor="end" class="mono value" fill="#52525b">0.5%</text>
+<rect x="497.3" y="113.0" width="10" height="10" rx="3" fill="#e34c26"/>
+<text x="515.3" y="122.0" class="sans label" fill="#09090b">HTML</text>
+<text x="708.0" y="122.0" text-anchor="end" class="mono value" fill="#52525b">0.3%</text>
+<rect x="28.0" y="141.0" width="10" height="10" rx="3" fill="#555555"/>
+<text x="46.0" y="150.0" class="sans label" fill="#09090b">C</text>
+<text x="238.7" y="150.0" text-anchor="end" class="mono value" fill="#52525b">0.2%</text>
+<rect x="262.7" y="141.0" width="10" height="10" rx="3" fill="#384d54"/>
+<text x="280.7" y="150.0" class="sans label" fill="#09090b">Dockerfile</text>
+<text x="473.3" y="150.0" text-anchor="end" class="mono value" fill="#52525b">0.1%</text>
 <rect x="497.3" y="141.0" width="10" height="10" rx="3" fill="#a1a1aa"/>
 <text x="515.3" y="150.0" class="sans label" fill="#09090b">Other</text>
-<text x="708.0" y="150.0" text-anchor="end" class="mono value" fill="#52525b">0.2%</text>
+<text x="708.0" y="150.0" text-anchor="end" class="mono value" fill="#52525b">0.1%</text>
 </svg>
