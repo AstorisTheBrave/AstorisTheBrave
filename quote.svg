@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" role="img" aria-labelledby="quote-title quote-description">
 <title id="quote-title">Quote of the day</title>
-<desc id="quote-description">Make it work, make it right, make it fast. - Kent Beck</desc>
+<desc id="quote-description">Programs must be written for people to read, and only incidentally for machines to execute. - Harold Abelson</desc>
 <style>
 .sans{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}
@@ -14,8 +14,9 @@
 <circle cx="32" cy="31" r="4" fill="#ea580c"/>
 <text x="44" y="36" class="sans title" fill="#09090b">Quote of the day</text>
 <text x="732" y="35" text-anchor="end" class="mono meta" fill="#a1a1aa">rotates 00:00 UK</text>
-<text x="26" y="154" class="mark" fill="#ea580c" fill-opacity=".35">&#8220;</text>
-<text x="68" y="124" class="sans quote" fill="#09090b">Make it work, make it right, make it fast.</text>
+<text x="26" y="139" class="mark" fill="#ea580c" fill-opacity=".35">&#8220;</text>
+<text x="68" y="109" class="sans quote" fill="#09090b">Programs must be written for people to read, and only</text>
+<text x="68" y="139" class="sans quote" fill="#09090b">incidentally for machines to execute.</text>
 <rect x="68" y="185" width="16" height="2" rx="1" fill="#ea580c"/>
-<text x="92" y="190" class="mono value" fill="#52525b">Kent Beck</text>
+<text x="92" y="190" class="mono value" fill="#52525b">Harold Abelson</text>
 </svg>
